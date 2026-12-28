@@ -1,0 +1,47 @@
+name: Publicar Reels IG Multi-Cuenta en la Nube ($0)
+
+on:
+  schedule:
+    # Revisa cada hora al minuto :05 si hay algún Reel vencido en cualquiera de tus cuentas
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publicar Reels vencidos en todas las cuentas conectadas
+        env:
+          IG_MINUTO90_USER_ID: ${{ secrets.IG_MINUTO90_USER_ID }}
+          IG_MINUTO90_ACCESS_TOKEN: ${{ secrets.IG_MINUTO90_ACCESS_TOKEN }}
+          IG_ULTIMOMENSAJE_USER_ID: ${{ secrets.IG_ULTIMOMENSAJE_USER_ID }}
+          IG_ULTIMOMENSAJE_ACCESS_TOKEN: ${{ secrets.IG_ULTIMOMENSAJE_ACCESS_TOKEN }}
+          IG_GIRO_USER_ID: ${{ secrets.IG_GIRO_USER_ID }}
+          IG_GIRO_ACCESS_TOKEN: ${{ secrets.IG_GIRO_ACCESS_TOKEN }}
+          IG_EXTRA1_USER_ID: ${{ secrets.IG_EXTRA1_USER_ID }}
+          IG_EXTRA1_ACCESS_TOKEN: ${{ secrets.IG_EXTRA1_ACCESS_TOKEN }}
+          IG_EXTRA2_USER_ID: ${{ secrets.IG_EXTRA2_USER_ID }}
+          IG_EXTRA2_ACCESS_TOKEN: ${{ secrets.IG_EXTRA2_ACCESS_TOKEN }}
+        run: python3 fabrica/publicar_nube_ig.py
+
+      - name: Guardar estado actualizado de colas
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain colas_nube)" ]; then
+            git add colas_nube
+            git commit -m "chore: actualizar estado de publicación en colas_nube"
+            git push
+          fi
