@@ -10,11 +10,12 @@
       "caption": "Solo puedes fichar a UNO para tu equipo: ¿Messi 2012 (91 goles) o Cristiano 2017 (Rey de Champions)? 🐐🔥\n\nUno rompió el fútbol cada semana del año; el otro destruyó a Bayern, Atlético y Juventus en las noches más grandes.\n\nSin excusas: comenta MESSI o CR7 y mándaselo a tu amigo que defiende al otro. ✈️⚽\n\n#futbol #messi #cristianoronaldo #championsleague #minuto90off",
       "first_comment": "Votación oficial 👇 Like si eliges MESSI 2012 | Comenta CR7 si eliges las noches de Champions 2017 🔥",
       "not_before": "2026-12-28T19:30:00-06:00",
-      "status": "scheduled_buffer_api",
+      "status": "published_now_buffer",
       "buffer_asset_id": "6b31d2fe99ac07dd4d3eae8c",
       "buffer_post_id": "6b31d319cd21efd262dda1a3",
       "buffer_due_at": "2026-12-29T01:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:17-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:17-06:00",
+      "published_at": "2026-12-27T21:14:15-06:00"
     },
     {
       "id": "futbol-02-quiz-zlatan",
