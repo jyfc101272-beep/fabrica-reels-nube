@@ -158,6 +158,55 @@ def upload_video_from_url(token: str, org_id: str, video_url: str) -> str:
     return str(asset_id)
 
 
+def edit_post_due_at(token: str, post_id: str, due_iso: str) -> dict:
+    res = gql(
+        token,
+        """
+        mutation EditScheduledPost($input: EditPostInput!) {
+          editPost(input: $input) {
+            ... on PostActionSuccess {
+              post {
+                id
+                status
+                dueAt
+              }
+            }
+            ... on MutationError {
+              message
+            }
+          }
+        }
+        """,
+        {"input": {"id": post_id, "dueAt": due_iso}},
+    )
+    ep = res["editPost"]
+    if "message" in ep and "post" not in ep:
+        raise RuntimeError(f"Buffer rechazó editPost: {ep['message']}")
+    return ep["post"]
+
+
+def delete_post_buffer(token: str, post_id: str) -> None:
+    res = gql(
+        token,
+        """
+        mutation DeletePost($input: DeletePostInput!) {
+          deletePost(input: $input) {
+            ... on DeletePostSuccess {
+              id
+            }
+            ... on MutationError {
+              message
+            }
+          }
+        }
+        """,
+        {"input": {"id": post_id}},
+    )
+    dp = res["deletePost"]
+    if "message" in dp and "id" not in dp:
+        raise RuntimeError(f"Buffer rechazó deletePost: {dp['message']}")
+
+
 def schedule_reel_buffer(token: str, channel_id: str, asset_id: str, item: dict) -> dict:
     # Calcular dueAt en UTC (si la hora ya pasó, programar +20 min desde ahora)
     now_utc = datetime.now(timezone.utc)
@@ -261,15 +310,63 @@ def main() -> int:
             continue
 
         scheduled = count_scheduled_posts(token, org_id, ch["id"])
+        scheduled_by_id = {p["id"]: p for p in scheduled}
         free_slots = max(0, args.max_queue - len(scheduled))
         pending_items = [it for it in data.get("items", []) if it.get("status") == "pending" and it.get("video_url")]
         print(f"\n📲 @{acct_key} ({ch['id']}): {len(scheduled)}/{args.max_queue} en cola | {free_slots} libres | {len(pending_items)} pendientes", flush=True)
 
-        to_push = min(free_slots, len(pending_items), args.limit)
-        if to_push <= 0:
-            continue
-
         changed = False
+
+        # 1) Sincronizar horarios (reprogramar en Buffer si `not_before` cambió en la cola)
+        now_utc = datetime.now(timezone.utc)
+        for item in data.get("items", []):
+            if item.get("status") != "scheduled_buffer_api":
+                continue
+            post_id = item.get("buffer_post_id")
+            if not post_id or post_id not in scheduled_by_id:
+                continue
+            desired_dt = datetime.fromisoformat(item["not_before"]).astimezone(timezone.utc)
+            if desired_dt <= now_utc + timedelta(minutes=5):
+                desired_dt = now_utc + timedelta(minutes=15)
+            desired_iso = desired_dt.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+            current_due_str = scheduled_by_id[post_id].get("dueAt") or item.get("buffer_due_at") or ""
+            try:
+                current_dt = datetime.fromisoformat(current_due_str.replace("Z", "+00:00"))
+                diff_sec = abs((desired_dt - current_dt).total_seconds())
+            except Exception:
+                diff_sec = 999999
+            if diff_sec <= 120:
+                continue
+
+            print(f"    🕒 Reprogramando {item['id']} ({post_id}): {current_due_str} -> {desired_iso}", flush=True)
+            try:
+                post = edit_post_due_at(token, post_id, desired_iso)
+                item["buffer_due_at"] = post["dueAt"]
+                item["rescheduled_at_run"] = datetime.now(TZ).isoformat(timespec="seconds")
+                item.pop("last_error", None)
+                changed = True
+                print(f"       ✅ Reprogramado vía editPost: dueAt={post['dueAt']}", flush=True)
+            except Exception as edit_exc:
+                print(f"       ⚠️ editPost no disponible ({edit_exc}); usando deletePost + createPost...", flush=True)
+                try:
+                    delete_post_buffer(token, post_id)
+                    asset_id = item.get("buffer_asset_id") or upload_video_from_url(token, org_id, item["video_url"])
+                    item["buffer_asset_id"] = asset_id
+                    post = schedule_reel_buffer(token, ch["id"], asset_id, item)
+                    item["buffer_post_id"] = post["id"]
+                    item["buffer_due_at"] = post["dueAt"]
+                    item["rescheduled_at_run"] = datetime.now(TZ).isoformat(timespec="seconds")
+                    item.pop("last_error", None)
+                    changed = True
+                    print(f"       ✅ Reprogramado vía recreate: id={post['id']} dueAt={post['dueAt']}", flush=True)
+                except Exception as rec_exc:
+                    item["last_error"] = str(rec_exc)
+                    changed = True
+                    any_err = True
+                    print(f"       ❌ Error reprogramando {item['id']}: {rec_exc}", file=sys.stderr, flush=True)
+
+        # 2) Auto-rellenar espacios libres con items pendientes
+        to_push = min(free_slots, len(pending_items), args.limit)
         for item in pending_items[:to_push]:
             try:
                 asset_id = item.get("buffer_asset_id") or upload_video_from_url(token, org_id, item["video_url"])
