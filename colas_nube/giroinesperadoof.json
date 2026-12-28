@@ -1,0 +1,70 @@
+{
+  "account": "@giroinesperadoof",
+  "secret_prefix": "IG_GIRO",
+  "timezone": "America/Mexico_City",
+  "items": [
+    {
+      "id": "ep01-db-cooper-v15",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Episodio_01_DB_Cooper.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Ep01_DB_Cooper.png",
+      "caption": "Secuestró un Boeing 727 en traje y corbata, pidió $200,000 dólares y saltó en paracaídas en medio de una tormenta. ✈️💼\n\nMás de 50 años después, el caso D. B. Cooper sigue siendo el único secuestro aéreo sin resolver en Estados Unidos.\n\nGuarda este expediente y comenta tu teoría. 👇\n\n#truecrime #misteriosreales #historiasreales #dbcooper #giroinesperado",
+      "first_comment": "Team SÍ sobrevivió al salto vs. Team NO salió vivo del bosque 👇",
+      "not_before": "2026-12-31T12:00:00-06:00",
+      "status": "pending"
+    },
+    {
+      "id": "ep04-torre-eiffel-v15",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Episodio_04_Torre_Eiffel.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Ep04_Torre_Eiffel.png",
+      "caption": "En 1925 un estafador se hizo pasar por funcionario del gobierno… y logró vender la Torre Eiffel como chatarra. 🗼💼\n\nConvenció a cinco chatarreros en un hotel de lujo de París y huyó con una fortuna antes de que nadie sospechara.\n\n¿Habrías caído en su trampa? 👇\n\n#historiasreales #truecrime #estafas #historia #giroinesperado",
+      "first_comment": "¿El mejor estafador de la historia o el comprador más ingenuo? 👇",
+      "not_before": "2026-12-31T17:00:00-06:00",
+      "status": "pending"
+    },
+    {
+      "id": "ep05-agloe-mapa-v15",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Episodio_05_Agloe_Mapa.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Ep05_Agloe_Mapa.png",
+      "caption": "Inventaron un pueblo falso llamado Agloe en un mapa para atrapar a quienes les copiaban… y terminó volviéndose real. 🗺️📍\n\nCuando la competencia copió el nombre falso, alguien abrió una tienda llamada \"Agloe General Store\" y la trampa cobró vida.\n\nGuarda este video para no olvidarlo. 👇\n\n#mapas #historiasreales #datoscuriosos #geografia #giroinesperado",
+      "first_comment": "¿Ya sabías que existen \"ciudades de papel\" en los mapas? SÍ / NO 👇",
+      "not_before": "2027-01-01T12:00:00-06:00",
+      "status": "pending"
+    },
+    {
+      "id": "ep06-hormigon-romano-v15",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Episodio_06_Hormigon_Romano.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Ep06_Hormigon_Romano.png",
+      "caption": "El hormigón moderno se agrieta en 50 años… pero el Panteón de Roma lleva casi 2,000 años en pie sin una sola varilla de acero. 🏛️🧱\n\nEl secreto: cal viva mezclada en caliente que se reactiva con el agua de lluvia y sella sus propias grietas.\n\n¿Deberíamos construir así hoy? 👇\n\n#ingenieria #arquitectura #roma #historiasreales #giroinesperado",
+      "first_comment": "¿Crees que la ingeniería antigua superaba a la moderna en durabilidad? 👇",
+      "not_before": "2027-01-01T18:00:00-06:00",
+      "status": "pending"
+    },
+    {
+      "id": "serie3d-01-canoa-p1",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Serie3D_01_Canoa_Parte1.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Serie3D_01_Canoa_P1.png",
+      "caption": "SERIE REAL 3D · PARTE 1 DE 3: El hombre que fingió su muerte en una canoa… y jamás salió de su propia calle. 🛶🚨\n\nSus hijos lloraron en su funeral, su esposa cobró £250,000 libras… y esa noche se encendió una luz detrás de una pared falsa.\n\nParte 2 mañana en el perfil — síguenos para no perdértela. 👇\n\n#truecrime #seriereal #casosreales #misteriosreales #giroinesperado",
+      "first_comment": "¿Te imaginas descubrir que el \"muerto\" vivía detrás de tu pared? Comenta PARTE 2 👇🔥",
+      "not_before": "2027-01-02T14:00:00-06:00",
+      "status": "pending"
+    },
+    {
+      "id": "serie3d-02-canoa-p2",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Serie3D_02_Canoa_Parte2.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Serie3D_02_Canoa_P2.png",
+      "caption": "SERIE REAL 3D · PARTE 2 DE 3: Durante 5 años escuchó a sus propios hijos cenar a dos metros de distancia… detrás de un armario falso. 🚪🚨\n\nRobó la identidad de un bebé fallecido, huyó a Panamá con el dinero del seguro… y cometió un error absurdo con UNA sola foto.\n\nEl final mañana en la Parte 3. 👇\n\n#truecrime #seriereal #casosreales #historiasreales #giroinesperado",
+      "first_comment": "5 años perfectos arruinados por una sola foto… ¿adivinas cómo los atraparon? 👇",
+      "not_before": "2027-01-03T14:00:00-06:00",
+      "status": "pending"
+    },
+    {
+      "id": "serie3d-03-canoa-p3",
+      "video_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Serie3D_03_Canoa_Parte3.mp4",
+      "cover_url": "https://github.com/jyfc101272-beep/fabrica-reels-nube/releases/download/reels-media-v1/Portada_Serie3D_03_Canoa_P3.png",
+      "caption": "SERIE REAL 3D · PARTE 3 Y FINAL: Entró a la policía en Londres diciendo que perdió la memoria… y un periodista lo destapó en 3 segundos en Google Imágenes. 💻🚨\n\nFingieron su muerte para volverse millonarios, fueron a prisión y sus hijos jamás los perdonaron.\n\nComenta: ¿valió la pena o fue la peor traición? 👇\n\n#truecrime #seriereal #casosreales #misteriosreales #giroinesperado",
+      "first_comment": "¿Los perdonarías si fueras uno de sus hijos? SÍ / JAMÁS 👇",
+      "not_before": "2027-01-04T14:00:00-06:00",
+      "status": "pending"
+    }
+  ]
+}
