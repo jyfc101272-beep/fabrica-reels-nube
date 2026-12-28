@@ -28,7 +28,8 @@
       "buffer_asset_id": "6b31d319141a24e05fe46af3",
       "buffer_post_id": "6b31d31bcd21efd262dda32c",
       "buffer_due_at": "2026-12-29T18:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:19-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:19-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:25-06:00"
     },
     {
       "id": "futbol-04-cardozo-vs-gignac",
@@ -54,7 +55,8 @@
       "buffer_asset_id": "6b31d31ec2cd4dec1cd855d8",
       "buffer_post_id": "6b31d320da623337d26bd9e6",
       "buffer_due_at": "2026-12-30T18:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:24-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:24-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:25-06:00"
     },
     {
       "id": "futbol-06-quiz-chicharito",
@@ -67,7 +69,8 @@
       "buffer_asset_id": "6b31d32122c45fa4f1adda5a",
       "buffer_post_id": "6b31d323d04507edc8bd6cdf",
       "buffer_due_at": "2026-12-31T01:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:27-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:27-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:26-06:00"
     },
     {
       "id": "futbol-03-servilleta-messi",
@@ -80,7 +83,8 @@
       "buffer_asset_id": "6b31d3230fc1afce06698adf",
       "buffer_post_id": "6b31d325d04507edc8bd6d63",
       "buffer_due_at": "2026-12-31T19:00:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:30-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:30-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:26-06:00"
     },
     {
       "id": "futbol-07-fichaje-rayados-ligamx",
@@ -106,7 +110,8 @@
       "buffer_asset_id": "6b31d32922c45fa4f1adda69",
       "buffer_post_id": "6b31d32b65381f754b8023b6",
       "buffer_due_at": "2027-01-02T18:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:35-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:35-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:26-06:00"
     },
     {
       "id": "futbol-09-quiz-ronaldo-nazario",
@@ -119,7 +124,8 @@
       "buffer_asset_id": "6b31d32c22c45fa4f1adda6e",
       "buffer_post_id": "6b31d32e31208f43e1d1bbe3",
       "buffer_due_at": "2027-01-03T01:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:38-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:38-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:27-06:00"
     },
     {
       "id": "futbol-10-fichaje-endrick-madrid",
@@ -132,7 +138,8 @@
       "buffer_asset_id": "6b31d32ec2cd4dec1cd855ef",
       "buffer_post_id": "6b31d331ff2c8162daad0a08",
       "buffer_due_at": "2027-01-04T00:30:00.000Z",
-      "scheduled_at_run": "2026-12-27T21:10:41-06:00"
+      "scheduled_at_run": "2026-12-27T21:10:41-06:00",
+      "rescheduled_at_run": "2026-12-28T15:39:27-06:00"
     }
   ]
 }
