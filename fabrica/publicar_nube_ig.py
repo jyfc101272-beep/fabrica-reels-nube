@@ -23,10 +23,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 API_VERSION = os.environ.get("IG_API_VERSION", "v21.0")
-GRAPH_BASE = f"https://graph.instagram.com/{API_VERSION}"
 TZ = ZoneInfo("America/Mexico_City")
 ROOT = Path(__file__).resolve().parent.parent
 QUEUES_DIR = ROOT / "colas_nube"
+
+
+def graph_base_for_token(token: str) -> str:
+    # Unified Login SUAT tokens start with "EAA" -> graph.facebook.com; legacy Instagram tokens ("IG...") -> graph.instagram.com
+    host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+    return f"https://{host}/{API_VERSION}"
 
 
 def api_request(method: str, url: str, params: dict | None = None) -> dict:
@@ -49,6 +54,7 @@ def api_request(method: str, url: str, params: dict | None = None) -> dict:
 
 
 def publish_reel(ig_user_id: str, token: str, item: dict) -> str:
+    graph_base = graph_base_for_token(token)
     video_url = item["video_url"]
     caption = item.get("caption", "")
     cover_url = item.get("cover_url")
@@ -63,8 +69,8 @@ def publish_reel(ig_user_id: str, token: str, item: dict) -> str:
     if cover_url:
         create_params["cover_url"] = cover_url
 
-    print(f"  [1/3] Creando contenedor Reels para {item['id']}...")
-    created = api_request("POST", f"{GRAPH_BASE}/{ig_user_id}/media", create_params)
+    print(f"  [1/3] Creando contenedor Reels para {item['id']} ({graph_base})...")
+    created = api_request("POST", f"{graph_base}/{ig_user_id}/media", create_params)
     creation_id = created["id"]
     print(f"        creation_id={creation_id}")
 
@@ -72,7 +78,7 @@ def publish_reel(ig_user_id: str, token: str, item: dict) -> str:
     for attempt in range(1, 40):
         status = api_request(
             "GET",
-            f"{GRAPH_BASE}/{creation_id}",
+            f"{graph_base}/{creation_id}",
             {"fields": "status_code,status", "access_token": token},
         )
         code = status.get("status_code", "")
@@ -88,14 +94,14 @@ def publish_reel(ig_user_id: str, token: str, item: dict) -> str:
     print("  [3/3] Publicando Reel en Instagram...")
     published = api_request(
         "POST",
-        f"{GRAPH_BASE}/{ig_user_id}/media_publish",
+        f"{graph_base}/{ig_user_id}/media_publish",
         {"creation_id": creation_id, "access_token": token},
     )
     media_id = published["id"]
 
     permalink = ""
     try:
-        info = api_request("GET", f"{GRAPH_BASE}/{media_id}", {"fields": "permalink", "access_token": token})
+        info = api_request("GET", f"{graph_base}/{media_id}", {"fields": "permalink", "access_token": token})
         permalink = info.get("permalink", "")
     except Exception as exc:
         print(f"        Aviso: no se pudo leer permalink: {exc}")
@@ -103,7 +109,7 @@ def publish_reel(ig_user_id: str, token: str, item: dict) -> str:
     first_comment = (item.get("first_comment") or "").strip()
     if first_comment:
         try:
-            api_request("POST", f"{GRAPH_BASE}/{media_id}/comments", {"message": first_comment, "access_token": token})
+            api_request("POST", f"{graph_base}/{media_id}/comments", {"message": first_comment, "access_token": token})
             print("        Primer comentario publicado.")
         except Exception as exc:
             print(f"        Aviso: no se pudo publicar primer comentario: {exc}")
