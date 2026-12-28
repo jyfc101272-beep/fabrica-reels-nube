@@ -1,0 +1,29 @@
+name: Auto-Renovar Tokens Instagram (60 días)
+
+on:
+  schedule:
+    # Días 1 y 25 de cada mes a las 12:00 UTC
+    - cron: '0 12 1,25 * *'
+  workflow_dispatch:
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Renovar tokens largos de todas las cuentas
+        env:
+          GH_SECRETS_PAT: ${{ secrets.GH_SECRETS_PAT }}
+          IG_MINUTO90_ACCESS_TOKEN: ${{ secrets.IG_MINUTO90_ACCESS_TOKEN }}
+          IG_ULTIMOMENSAJE_ACCESS_TOKEN: ${{ secrets.IG_ULTIMOMENSAJE_ACCESS_TOKEN }}
+          IG_GIRO_ACCESS_TOKEN: ${{ secrets.IG_GIRO_ACCESS_TOKEN }}
+          IG_EXTRA1_ACCESS_TOKEN: ${{ secrets.IG_EXTRA1_ACCESS_TOKEN }}
+          IG_EXTRA2_ACCESS_TOKEN: ${{ secrets.IG_EXTRA2_ACCESS_TOKEN }}
+        run: python3 fabrica/renovar_tokens_ig.py
