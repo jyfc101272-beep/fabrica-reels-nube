@@ -177,7 +177,7 @@ def edit_post_due_at(token: str, post_id: str, due_iso: str) -> dict:
           }
         }
         """,
-        {"input": {"id": post_id, "dueAt": due_iso}},
+        {"input": {"id": post_id, "mode": "customScheduled", "dueAt": due_iso}},
     )
     ep = res["editPost"]
     if "message" in ep and "post" not in ep:
@@ -341,6 +341,9 @@ def main() -> int:
             print(f"    🕒 Reprogramando {item['id']} ({post_id}): {current_due_str} -> {desired_iso}", flush=True)
             try:
                 post = edit_post_due_at(token, post_id, desired_iso)
+                new_dt = datetime.fromisoformat(post["dueAt"].replace("Z", "+00:00"))
+                if abs((desired_dt - new_dt).total_seconds()) > 120:
+                    raise RuntimeError(f"editPost devolvió dueAt sin cambios ({post['dueAt']})")
                 item["buffer_due_at"] = post["dueAt"]
                 item["rescheduled_at_run"] = datetime.now(TZ).isoformat(timespec="seconds")
                 item.pop("last_error", None)
