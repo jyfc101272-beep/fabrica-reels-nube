@@ -21,7 +21,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Publicar Reels vencidos en todas las cuentas conectadas
+      - name: Auto-rellenar cola Buffer Free API ($0 para siempre, 24/7)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 fabrica/publicar_buffer_nube.py
+
+      - name: Publicar Reels vencidos vía Instagram Graph API (si hay cuentas conectadas)
         env:
           IG_MINUTO90_USER_ID: ${{ secrets.IG_MINUTO90_USER_ID }}
           IG_MINUTO90_ACCESS_TOKEN: ${{ secrets.IG_MINUTO90_ACCESS_TOKEN }}
